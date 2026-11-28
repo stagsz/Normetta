@@ -51,9 +51,8 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
-      // Check if this is an auth endpoint (login/register) - don't try to refresh
-      const isAuthEndpoint = originalRequest.url?.includes('/auth/login') ||
-        originalRequest.url?.includes('/auth/register');
+      // Check if this is an auth endpoint (login) - don't try to refresh
+      const isAuthEndpoint = originalRequest.url?.includes('/auth/login');
 
       if (isAuthEndpoint) {
         return Promise.reject(error);
@@ -116,18 +115,15 @@ api.interceptors.response.use(
 export const authApi = {
   login: (email: string, password: string) =>
     api.post('/auth/login', { email, password }),
-  register: (data: {
-    email: string;
-    password: string;
-    firstName: string;
-    lastName: string;
-    organizationId: string;
-  }) => api.post('/auth/register', data),
   refresh: (refreshToken: string) =>
     api.post('/auth/refresh', { refreshToken }),
   me: () => api.get('/auth/me'),
   changePassword: (currentPassword: string, newPassword: string) =>
     api.post('/auth/change-password', { currentPassword, newPassword }),
+  forgotPassword: (email: string) =>
+    api.post('/auth/forgot-password', { email }),
+  resetPassword: (token: string, newPassword: string) =>
+    api.post('/auth/reset-password', { token, newPassword }),
 };
 
 export const assessmentsApi = {
@@ -335,6 +331,8 @@ export const onboardingApi = {
     divisions: { name: string }[];
     departments: { name: string; divisionIndex?: number }[];
     roles: { name: string; permissionLevel: string }[];
+    /** Cloudflare Turnstile token; required by the backend when Turnstile is configured. */
+    turnstileToken?: string;
   }) => api.post('/onboarding/setup', data),
   checkSlug: (slug: string) => api.get(`/onboarding/check-slug/${slug}`),
   setupOrg: (data: {

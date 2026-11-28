@@ -54,10 +54,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   try {
     const posts = await getPosts();
     const post = posts.find((p) => p.slug === params.slug);
-    if (!post) return { title: 'Post not found — AuditFlow' };
-    return { title: `${post.title} — AuditFlow`, description: post.summary };
+    if (!post) return { title: 'Post not found — Normetta' };
+    return { title: `${post.title} — Normetta`, description: post.summary };
   } catch {
-    return { title: 'Post not found — AuditFlow' };
+    return { title: 'Post not found — Normetta' };
   }
 }
 
@@ -77,7 +77,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
     <div data-theme="light" className="min-h-screen bg-[var(--surface-page)] text-[var(--text-body)] antialiased">
       <nav className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--glass-bg)] px-6 md:px-10 backdrop-blur-md">
         <Link href="/" className="text-sm font-semibold tracking-tight text-[var(--text-strong)]">
-          Audit<span className="text-[var(--brand)]">Flow</span>
+          Norm<span className="text-[var(--brand)]">etta</span>
         </Link>
         <div className="hidden items-center gap-8 md:flex">
           <Link href="/#features" className="text-sm text-[var(--text-muted)] hover:text-[var(--text-strong)]">Features</Link>
@@ -120,7 +120,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
             All posts
           </Link>
           <Link href="/" className="text-sm text-[var(--text-muted)] hover:text-[var(--text-strong)] transition-colors">
-            audit-flow.org
+            normetta.com
           </Link>
         </div>
       </footer>

@@ -4,8 +4,8 @@ import type { Metadata } from 'next';
 import { getPosts } from '@/lib/posts';
 
 export const metadata: Metadata = {
-  title: 'Blog — AuditFlow',
-  description: 'ISO 9001 quality management notes, audit tips, and product updates from AuditFlow.',
+  title: 'Blog — Normetta',
+  description: 'ISO 9001 quality management notes, audit tips, and product updates from Normetta.',
 };
 
 const palette = {
@@ -22,7 +22,7 @@ export default async function BlogIndex() {
       {/* Global topbar */}
       <nav className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--glass-bg)] px-6 md:px-10 backdrop-blur-md">
         <Link href="/" className="text-sm font-semibold tracking-tight text-[var(--text-strong)]">
-          Audit<span className="text-[var(--brand)]">Flow</span>
+          Norm<span className="text-[var(--brand)]">etta</span>
         </Link>
         <div className="hidden items-center gap-8 md:flex">
           <Link href="/#features" className="text-sm text-[var(--text-muted)] hover:text-[var(--text-strong)]">Features</Link>

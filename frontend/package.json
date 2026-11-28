@@ -1,5 +1,5 @@
 {
-    "name": "@auditflow/frontend",
+    "name": "@normetta/frontend",
     "version": "1.0.0",
     "private": true,
     "scripts": {
@@ -26,7 +26,7 @@
         "date-fns": "^3.2.0",
         "gray-matter": "^4.0.3",
         "lucide-react": "^0.312.0",
-        "next": "^14.2.29",
+        "next": "14.2.35",
         "next-mdx-remote": "^6.0.0",
         "postcss": "^8.4.33",
         "prisma": "6.19.3",

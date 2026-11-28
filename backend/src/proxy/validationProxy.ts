@@ -209,6 +209,15 @@ export const userSchemas = {
     currentPassword: z.string().min(1),
     newPassword: z.string().min(8).max(100),
   }),
+
+  // Public password-reset flow
+  forgotPassword: z.object({
+    email: z.string().email('Invalid email'),
+  }),
+  resetPassword: z.object({
+    token: z.string().min(1, 'Reset token is required'),
+    newPassword: z.string().min(8).max(100),
+  }),
 };
 
 // -----------------------------------------------------------------------------
@@ -303,6 +312,10 @@ export const onboardingSchemas = {
         permissionLevel: z.enum(['MANAGER', 'AUDITOR', 'DEPT_HEAD', 'VIEWER']),
       })
     ),
+    // Cloudflare Turnstile response token. Required by the controller when
+    // TURNSTILE_SECRET_KEY is configured; optional at the schema level so
+    // environments without Turnstile keep working.
+    turnstileToken: z.string().max(4096).optional(),
   }),
   setupOrg: z.object({
     company: z.object({
