@@ -41,6 +41,11 @@ async function BlogBody({ slug }: { slug: string }) {
   );
 }
 
+// Posts are read from the filesystem at build time only. Unknown slugs 404
+// instead of rendering on demand, because there is no filesystem at runtime
+// on Cloudflare Workers.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   try {
     const posts = await getPosts();
@@ -50,10 +55,11 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   try {
+    const { slug } = await params;
     const posts = await getPosts();
-    const post = posts.find((p) => p.slug === params.slug);
+    const post = posts.find((p) => p.slug === slug);
     if (!post) return { title: 'Post not found — Normetta' };
     return { title: `${post.title} — Normetta`, description: post.summary };
   } catch {
@@ -61,11 +67,12 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 }
 
-export default async function BlogPost({ params }: { params: { slug: string } }) {
+export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   let post;
   try {
     const posts = await getPosts();
-    post = posts.find((p) => p.slug === params.slug);
+    post = posts.find((p) => p.slug === slug);
   } catch {
     post = undefined;
   }

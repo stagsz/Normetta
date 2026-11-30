@@ -124,6 +124,11 @@ backend/dist/
 .vercel
 .txt
 
+# Cloudflare (OpenNext build output, wrangler state, local secrets)
+.open-next/
+.wrangler/
+.dev.vars
+
 # Turbo
 .turbo/
 

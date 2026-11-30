@@ -33,6 +33,19 @@ const nextConfig = {
   // audit-flow.org API URL. no-cache (revalidate) guarantees the HTML always
   // reflects the current deployment. Hashed /_next/static assets stay
   // immutable (set by Next) so they cache aggressively.
+  // Cloudflare only: the backend still runs on Vercel, so forward the
+  // same-origin /_/backend/* path to it. BACKEND_ORIGIN is read at build time
+  // and is unset on Vercel, where the platform serves /_/backend itself.
+  async rewrites() {
+    const origin = (process.env.BACKEND_ORIGIN || '').replace(/\/+$/, '');
+    if (!origin) return [];
+    return [
+      {
+        source: '/_/backend/:path*',
+        destination: `${origin}/_/backend/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
