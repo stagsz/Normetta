@@ -10,7 +10,7 @@ describe('Button Component', () => {
   it('applies default variant styles', () => {
     render(<Button>Default Button</Button>);
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('bg-sage-600');
+    expect(button).toHaveClass('bg-[linear-gradient(var(--brand),_var(--brand-strong))]');
   });
 
   it('applies destructive variant styles', () => {
@@ -22,8 +22,8 @@ describe('Button Component', () => {
   it('applies outline variant styles', () => {
     render(<Button variant="outline">Outline</Button>);
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('border');
-    expect(button).toHaveClass('bg-white');
+    expect(button).toHaveClass('border-2');
+    expect(button).toHaveClass('bg-[var(--surface-card)]');
   });
 
   it('applies size variants correctly', () => {
@@ -31,7 +31,7 @@ describe('Button Component', () => {
     expect(screen.getByRole('button')).toHaveClass('h-9');
 
     rerender(<Button size="lg">Large</Button>);
-    expect(screen.getByRole('button')).toHaveClass('h-11');
+    expect(screen.getByRole('button')).toHaveClass('h-12');
 
     rerender(<Button size="icon">Icon</Button>);
     expect(screen.getByRole('button')).toHaveClass('h-10', 'w-10');
