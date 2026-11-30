@@ -153,7 +153,7 @@ export default function RootLayout({
         {/* Self-hosted analytics; loads on every host, unlike the Vercel-only components below. */}
         <script
           defer
-          src="https://analytics.apps.normetta.com/script.js?siteId=b3ba94f9-f9e3-4384-bb52-f1869e67ce0b"
+          src="https://analytics.apps.normetta.com/script.js?siteId=64de54c1-16fc-4c63-9cb9-9a29668e5fbf"
         />
       </head>
       <body className={`${ibmPlexSans.className} antialiased`}>
