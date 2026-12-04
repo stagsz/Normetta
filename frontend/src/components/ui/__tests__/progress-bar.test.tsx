@@ -95,13 +95,13 @@ describe('ProgressBar Component', () => {
     it('applies small size class', () => {
       const { container } = render(<ProgressBar value={50} size="sm" />);
       const progressBar = container.querySelector('.progress-bar');
-      expect(progressBar).toHaveClass('h-2');
+      expect(progressBar).toHaveClass('h-1.5');
     });
 
     it('applies medium size class (default)', () => {
       const { container } = render(<ProgressBar value={50} size="md" />);
       const progressBar = container.querySelector('.progress-bar');
-      expect(progressBar).toHaveClass('h-3');
+      expect(progressBar).toHaveClass('h-2.5');
     });
 
     it('applies large size class', () => {
@@ -116,7 +116,7 @@ describe('ProgressBar Component', () => {
       it('uses primary color regardless of percentage', () => {
         const { container } = render(<ProgressBar value={50} colorScheme="default" />);
         const progressBar = container.querySelector('.progress-bar');
-        expect(progressBar).toHaveClass('bg-sage-600');
+        expect(progressBar).toHaveClass('bg-[var(--brand-soft)]');
       });
     });
 
@@ -124,37 +124,37 @@ describe('ProgressBar Component', () => {
       it('shows red for percentage below 50', () => {
         const { container } = render(<ProgressBar value={30} colorScheme="compliance" />);
         const progressBar = container.querySelector('.progress-bar');
-        expect(progressBar).toHaveClass('bg-red-500');
+        expect(progressBar).toHaveClass('bg-[var(--status-fail-solid)]');
       });
 
       it('shows red for percentage at 49', () => {
         const { container } = render(<ProgressBar value={49} colorScheme="compliance" />);
         const progressBar = container.querySelector('.progress-bar');
-        expect(progressBar).toHaveClass('bg-red-500');
+        expect(progressBar).toHaveClass('bg-[var(--status-fail-solid)]');
       });
 
       it('shows yellow for percentage at 50', () => {
         const { container } = render(<ProgressBar value={50} colorScheme="compliance" />);
         const progressBar = container.querySelector('.progress-bar');
-        expect(progressBar).toHaveClass('bg-amber-500');
+        expect(progressBar).toHaveClass('bg-[var(--status-obs-solid)]');
       });
 
       it('shows yellow for percentage between 50 and 69', () => {
         const { container } = render(<ProgressBar value={60} colorScheme="compliance" />);
         const progressBar = container.querySelector('.progress-bar');
-        expect(progressBar).toHaveClass('bg-amber-500');
+        expect(progressBar).toHaveClass('bg-[var(--status-obs-solid)]');
       });
 
       it('shows green for percentage at 70', () => {
         const { container } = render(<ProgressBar value={70} colorScheme="compliance" />);
         const progressBar = container.querySelector('.progress-bar');
-        expect(progressBar).toHaveClass('bg-green-500');
+        expect(progressBar).toHaveClass('bg-[var(--status-pass-solid)]');
       });
 
       it('shows green for percentage above 70', () => {
         const { container } = render(<ProgressBar value={90} colorScheme="compliance" />);
         const progressBar = container.querySelector('.progress-bar');
-        expect(progressBar).toHaveClass('bg-green-500');
+        expect(progressBar).toHaveClass('bg-[var(--status-pass-solid)]');
       });
     });
   });
@@ -248,25 +248,25 @@ describe('CircularProgress Component', () => {
       const { container } = render(<CircularProgress value={50} colorScheme="default" />);
       const circles = container.querySelectorAll('circle');
       // The second circle (progress indicator) should have the stroke color
-      expect(circles[1]).toHaveAttribute('stroke', '#2563eb');
+      expect(circles[1]).toHaveAttribute('stroke', 'var(--brand)');
     });
 
     it('uses red for compliance scheme below 50', () => {
       const { container } = render(<CircularProgress value={30} colorScheme="compliance" />);
       const circles = container.querySelectorAll('circle');
-      expect(circles[1]).toHaveAttribute('stroke', '#ef4444');
+      expect(circles[1]).toHaveAttribute('stroke', 'var(--status-fail-solid)');
     });
 
     it('uses yellow for compliance scheme between 50-69', () => {
       const { container } = render(<CircularProgress value={60} colorScheme="compliance" />);
       const circles = container.querySelectorAll('circle');
-      expect(circles[1]).toHaveAttribute('stroke', '#eab308');
+      expect(circles[1]).toHaveAttribute('stroke', 'var(--status-obs-solid)');
     });
 
     it('uses green for compliance scheme at 70 or above', () => {
       const { container } = render(<CircularProgress value={80} colorScheme="compliance" />);
       const circles = container.querySelectorAll('circle');
-      expect(circles[1]).toHaveAttribute('stroke', '#22c55e');
+      expect(circles[1]).toHaveAttribute('stroke', 'var(--status-pass-solid)');
     });
   });
 

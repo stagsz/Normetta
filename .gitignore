@@ -23,6 +23,8 @@ node_modules/
 .env.development.local
 .env.test.local
 .env.production.local
+.env.example
+
 
 # IDE
 .idea/
@@ -123,6 +125,11 @@ backend/dist/
 # Vercel
 .vercel
 .txt
+
+# Cloudflare (OpenNext build output, wrangler state, local secrets)
+.open-next/
+.wrangler/
+.dev.vars
 
 # Turbo
 .turbo/

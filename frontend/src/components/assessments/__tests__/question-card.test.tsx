@@ -77,8 +77,7 @@ describe('QuestionCard Component', () => {
 
       render(<QuestionCard {...defaultProps} onScoreChange={handleScoreChange} />);
 
-      const buttons = screen.getAllByRole('button');
-      await user.click(buttons[0]); // First button is score 1
+      await user.click(screen.getByRole('button', { name: /Non-Compliant/ }));
       expect(handleScoreChange).toHaveBeenCalledWith(1);
     });
 
@@ -88,8 +87,7 @@ describe('QuestionCard Component', () => {
 
       render(<QuestionCard {...defaultProps} onScoreChange={handleScoreChange} />);
 
-      const buttons = screen.getAllByRole('button');
-      await user.click(buttons[1]); // Second button is score 2
+      await user.click(screen.getByRole('button', { name: /Initial/ }));
       expect(handleScoreChange).toHaveBeenCalledWith(2);
     });
 
@@ -99,8 +97,7 @@ describe('QuestionCard Component', () => {
 
       render(<QuestionCard {...defaultProps} onScoreChange={handleScoreChange} />);
 
-      const buttons = screen.getAllByRole('button');
-      await user.click(buttons[2]); // Third button is score 3
+      await user.click(screen.getByRole('button', { name: /Developing/ }));
       expect(handleScoreChange).toHaveBeenCalledWith(3);
     });
 
@@ -147,8 +144,8 @@ describe('QuestionCard Component', () => {
         />
       );
       // Label appears 3 times: badge, button, tooltip
-      const partiallyCompliantElements = screen.getAllByText('Partially Compliant');
-      expect(partiallyCompliantElements.length).toBe(3);
+      const initialElements = screen.getAllByText('Initial');
+      expect(initialElements.length).toBe(3);
     });
 
     it('shows Non-Compliant badge for score 1', () => {
@@ -163,7 +160,7 @@ describe('QuestionCard Component', () => {
       expect(nonCompliantElements.length).toBe(3);
     });
 
-    it('shows Fully Compliant badge for score 3', () => {
+    it('shows Developing badge for score 3', () => {
       render(
         <QuestionCard
           {...defaultProps}
@@ -171,8 +168,8 @@ describe('QuestionCard Component', () => {
         />
       );
       // Label appears 3 times: badge, button, tooltip
-      const fullyCompliantElements = screen.getAllByText('Fully Compliant');
-      expect(fullyCompliantElements.length).toBe(3);
+      const developingElements = screen.getAllByText('Developing');
+      expect(developingElements.length).toBe(3);
     });
 
     it('does not show score badge when no response', () => {
@@ -363,7 +360,7 @@ describe('QuestionCard Component', () => {
       expect(card).toHaveClass('border-l-red-500');
     });
 
-    it('applies yellow border for score 2', () => {
+    it('applies orange border for score 2', () => {
       const { container } = render(
         <QuestionCard
           {...defaultProps}
@@ -371,10 +368,10 @@ describe('QuestionCard Component', () => {
         />
       );
       const card = container.firstChild;
-      expect(card).toHaveClass('border-l-yellow-500');
+      expect(card).toHaveClass('border-l-orange-500');
     });
 
-    it('applies green border for score 3', () => {
+    it('applies yellow border for score 3', () => {
       const { container } = render(
         <QuestionCard
           {...defaultProps}
@@ -382,7 +379,7 @@ describe('QuestionCard Component', () => {
         />
       );
       const card = container.firstChild;
-      expect(card).toHaveClass('border-l-green-500');
+      expect(card).toHaveClass('border-l-yellow-500');
     });
 
     it('applies neutral border when no score', () => {
@@ -489,7 +486,7 @@ describe('QuestionCardCompact Component', () => {
       expect(button).toHaveClass('border-l-red-500');
     });
 
-    it('applies yellow border for score 2', () => {
+    it('applies orange border for score 2', () => {
       render(
         <QuestionCardCompact
           {...defaultProps}
@@ -497,10 +494,10 @@ describe('QuestionCardCompact Component', () => {
         />
       );
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('border-l-yellow-500');
+      expect(button).toHaveClass('border-l-orange-500');
     });
 
-    it('applies green border for score 3', () => {
+    it('applies yellow border for score 3', () => {
       render(
         <QuestionCardCompact
           {...defaultProps}
@@ -508,7 +505,7 @@ describe('QuestionCardCompact Component', () => {
         />
       );
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('border-l-green-500');
+      expect(button).toHaveClass('border-l-yellow-500');
     });
   });
 

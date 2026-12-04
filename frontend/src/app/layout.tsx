@@ -150,10 +150,20 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Self-hosted analytics; loads on every host, unlike the Vercel-only components below. */}
+        <script
+          defer
+          src="https://analytics.apps.normetta.com/script.js?siteId=64de54c1-16fc-4c63-9cb9-9a29668e5fbf"
+        />
       </head>
       <body className={`${ibmPlexSans.className} antialiased`}>
-        <Analytics />
-        <SpeedInsights />
+        {/* Vercel-only: these load scripts from /_vercel/*, which 404 on other hosts. */}
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
         <Providers>{children}</Providers>
       </body>
     </html>
